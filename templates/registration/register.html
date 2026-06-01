@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Register - Travel Booking System{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div class="sm:mx-auto sm:w-full sm:max-w-md">
+        <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+            Create your account
+        </h2>
+        <p class="mt-2 text-center text-sm text-gray-600">
+            Or
+            <a href="{% url 'login' %}" class="font-medium text-indigo-600 hover:text-indigo-500">
+                sign in to your existing account
+            </a>
+        </p>
+    </div>
+
+    <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+        <div class="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+            <form method="post" class="space-y-6">
+                {% csrf_token %}
+                {% if form.errors %}
+                <div class="bg-red-50 border-l-4 border-red-400 p-4 mb-4">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="text-sm font-medium text-red-800">
+                                Please correct the following errors:
+                            </h3>
+                            <div class="mt-2 text-sm text-red-700">
+                                <ul class="list-disc pl-5 space-y-1">
+                                    {% for field, errors in form.errors.items %}
+                                        {% for error in errors %}
+                                            <li>{{ error }}</li>
+                                        {% endfor %}
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div>
+                    <label for="id_username" class="block text-sm font-medium text-gray-700">
+                        Username
+                    </label>
+                    <div class="mt-1">
+                        <input type="text" name="username" id="id_username" required
+                               class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="id_password1" class="block text-sm font-medium text-gray-700">
+                        Password
+                    </label>
+                    <div class="mt-1">
+                        <input type="password" name="password1" id="id_password1" required maxlength="8"
+                               class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                               placeholder="Max 8 chars (A-Z, a-z, 0-9, special)">
+                    </div>
+                    <div id="password-strength" class="mt-2 text-sm font-medium"></div>
+                    <div id="password-requirements" class="mt-2 text-xs text-gray-600 space-y-1">
+                        <div id="req-uppercase" class="flex items-center"><span class="inline-block w-4 h-4 rounded-full bg-gray-300 mr-2"></span>At least one uppercase letter (A-Z)</div>
+                        <div id="req-lowercase" class="flex items-center"><span class="inline-block w-4 h-4 rounded-full bg-gray-300 mr-2"></span>Letters (a-z)</div>
+                        <div id="req-numbers" class="flex items-center"><span class="inline-block w-4 h-4 rounded-full bg-gray-300 mr-2"></span>Numbers (0-9)</div>
+                        <div id="req-special" class="flex items-center"><span class="inline-block w-4 h-4 rounded-full bg-gray-300 mr-2"></span>Special symbol (!@#$%^&*)</div>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="id_password2" class="block text-sm font-medium text-gray-700">
+                        Confirm Password
+                    </label>
+                    <div class="mt-1">
+                        <input type="password" name="password2" id="id_password2" required
+                               class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Register
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    const passwordInput = document.getElementById('id_password1');
+    const strengthDisplay = document.getElementById('password-strength');
+    const reqUppercase = document.getElementById('req-uppercase');
+    const reqLowercase = document.getElementById('req-lowercase');
+    const reqNumbers = document.getElementById('req-numbers');
+    const reqSpecial = document.getElementById('req-special');
+    
+    function checkPasswordStrength() {
+        const password = passwordInput.value;
+        
+        // Check each requirement
+        const hasUppercase = /[A-Z]/.test(password);
+        const hasLowercase = /[a-z]/.test(password);
+        const hasNumbers = /[0-9]/.test(password);
+        const hasSpecial = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+        
+        // Update requirement indicators
+        updateRequirement(reqUppercase, hasUppercase);
+        updateRequirement(reqLowercase, hasLowercase);
+        updateRequirement(reqNumbers, hasNumbers);
+        updateRequirement(reqSpecial, hasSpecial);
+        
+        // Check if all requirements are met
+        const allRequirementsMet = hasUppercase && hasLowercase && hasNumbers && hasSpecial && password.length > 0;
+        
+        // Display strength
+        if (password.length === 0) {
+            strengthDisplay.textContent = '';
+            strengthDisplay.className = 'mt-2 text-sm font-medium';
+        } else if (allRequirementsMet) {
+            strengthDisplay.textContent = '✓ Strong Password';
+            strengthDisplay.className = 'mt-2 text-sm font-medium text-green-600';
+        } else {
+            strengthDisplay.textContent = '✗ Weak Password';
+            strengthDisplay.className = 'mt-2 text-sm font-medium text-red-600';
+        }
+    }
+    
+    function updateRequirement(element, isMet) {
+        const indicator = element.querySelector('span');
+        if (isMet) {
+            indicator.className = 'inline-block w-4 h-4 rounded-full bg-green-500 mr-2';
+            element.className = 'flex items-center text-green-600';
+        } else {
+            indicator.className = 'inline-block w-4 h-4 rounded-full bg-gray-300 mr-2';
+            element.className = 'flex items-center text-gray-600';
+        }
+    }
+    
+    passwordInput.addEventListener('input', checkPasswordStrength);
+</script>
+{% endblock %} 

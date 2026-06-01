@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome to Travel Booking System{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="relative">
+    <div class="absolute inset-0">
+        <img class="w-full h-[600px] object-cover" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Beautiful Mountain Landscape">
+    </div>
+    <div class="relative max-w-7xl mx-auto py-32 px-4 sm:py-40 sm:px-6 lg:px-8">
+        <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">Discover Your Next Adventure</h1>
+        <p class="mt-6 text-xl text-white max-w-3xl">Explore breathtaking destinations, create unforgettable memories, and experience the world like never before.</p>
+        <div class="mt-10 flex space-x-4">
+            <a href="{% url 'trip_list' %}" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-indigo-600 bg-white hover:bg-indigo-50 transition duration-300">
+                Explore Trips
+            </a>
+            <a href="{% url 'register' %}" class="inline-flex items-center px-6 py-3 border-2 border-white text-base font-medium rounded-md text-white hover:bg-white/10 transition duration-300">
+                Get Started
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Featured Trips Section -->
+<div class="bg-gray-50 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Featured Destinations</h2>
+            <p class="mt-4 text-lg text-gray-500">Discover our most popular travel packages</p>
+        </div>
+        <div class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {% for trip in featured_trips %}
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <img src="{{ trip.image.url }}" alt="{{ trip.title }}" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-900">{{ trip.title }}</h3>
+                    <p class="mt-2 text-gray-600">{{ trip.description|truncatewords:20 }}</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-2xl font-bold text-indigo-600">₹{{ trip.price }}</span>
+                        <a href="{% url 'trip_detail' trip.pk %}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="bg-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div class="text-center">
+                <div class="flex justify-center">
+                    <svg class="h-12 w-12 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                </div>
+                <h3 class="mt-4 text-lg font-medium text-gray-900">Best Price Guarantee</h3>
+                <p class="mt-2 text-gray-500">We offer the best prices for all our travel packages</p>
+            </div>
+            <div class="text-center">
+                <div class="flex justify-center">
+                    <svg class="h-12 w-12 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                </div>
+                <h3 class="mt-4 text-lg font-medium text-gray-900">Secure Booking</h3>
+                <p class="mt-2 text-gray-500">Your booking is secure with our advanced payment system</p>
+            </div>
+            <div class="text-center">
+                <div class="flex justify-center">
+                    <svg class="h-12 w-12 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="mt-4 text-lg font-medium text-gray-900">24/7 Support</h3>
+                <p class="mt-2 text-gray-500">Our support team is always here to help you</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

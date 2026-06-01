@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ trip.title }} - TerraTrek{% endblock %}
+
+{% block content %}
+{{ trip_detail_payload|json_script:"trip-detail-payload" }}
+<script>
+  window.userIsAuthenticated = {{ user.is_authenticated|lower }};
+</script>
+
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+    <div class="bg-white shadow-lg rounded-xl overflow-hidden border border-gray-100">
+        <div class="relative">
+            {% if trip.image %}
+            <img src="{{ trip.image.url }}" alt="{{ trip.title }}" class="w-full h-56 sm:h-80 md:h-96 object-cover">
+            {% else %}
+            <img src="https://via.placeholder.com/1200x400" alt="{{ trip.title }}" class="w-full h-56 sm:h-80 md:h-96 object-cover">
+            {% endif %}
+        </div>
+
+        <div class="px-6 sm:px-10 pt-8 pb-6 border-b border-gray-100">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                <div class="min-w-0">
+                    <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">{{ trip.title }}</h1>
+                    {% if destination_numbered %}
+                    <p class="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed">{{ destination_numbered }}</p>
+                    {% else %}
+                    <p class="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed">{{ trip.destination }}</p>
+                    {% endif %}
+                </div>
+                <div class="text-left sm:text-right flex-shrink-0">
+                    <p class="text-3xl sm:text-4xl font-bold text-indigo-600">₹{{ trip.price|floatformat:2 }}</p>
+                    <p class="text-sm text-gray-500 mt-1">per person</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="px-6 sm:px-10 py-8 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
+            <div>
+                <h2 class="text-base font-bold text-gray-900">Trip Details</h2>
+                <dl class="mt-5 space-y-5">
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">Start Date</dt>
+                        <dd class="mt-1 text-sm text-gray-900">{{ trip.start_date|date:"F j, Y" }}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">End Date</dt>
+                        <dd class="mt-1 text-sm text-gray-900">{{ trip.end_date|date:"F j, Y" }}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">Price per Person</dt>
+                        <dd class="mt-1 text-xl font-bold text-indigo-600">₹{{ trip.price|floatformat:2 }}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">Maximum Participants</dt>
+                        <dd class="mt-1 text-sm text-gray-900">{{ trip.max_participants }}</dd>
+                    </div>
+                </dl>
+            </div>
+            <div>
+                <h2 class="text-base font-bold text-gray-900">Description</h2>
+                <div class="mt-5 text-sm sm:text-base text-gray-800 leading-relaxed whitespace-pre-line">{{ trip.description }}</div>
+            </div>
+        </div>
+
+        <div class="px-6 sm:px-10 py-8 bg-gray-50 border-t border-gray-100">
+            <h2 class="text-base font-bold text-gray-900">Book This Trip</h2>
+            <div class="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <span class="text-sm font-medium text-gray-700">Number of tickets</span>
+                    <div class="inline-flex items-center rounded-lg border border-gray-300 bg-white shadow-sm">
+                        <button type="button" id="ticket-minus" class="px-3 py-2 text-lg font-medium text-gray-700 hover:bg-gray-50 rounded-l-lg border-r border-gray-200 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500" aria-label="Decrease tickets">−</button>
+                        <input type="number" id="ticket-qty" min="1" max="{{ trip.max_participants }}" value="1" class="w-14 text-center border-0 py-2 text-sm font-semibold text-gray-900 focus:ring-0" aria-live="polite">
+                        <button type="button" id="ticket-plus" class="px-3 py-2 text-lg font-medium text-gray-700 hover:bg-gray-50 rounded-r-lg border-l border-gray-200 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500" aria-label="Increase tickets">+</button>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-600">Total Price: <span id="booking-total-price" class="text-lg font-bold text-indigo-600">₹{{ trip.price|floatformat:2 }}</span></p>
+                </div>
+            </div>
+            <button type="button" id="book-now-btn" class="mt-6 w-full sm:w-auto inline-flex justify-center items-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition">
+                Book Now
+            </button>
+
+            <div id="booking-confirmation" class="hidden mt-6 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-900">
+                <p class="font-semibold">Booking confirmed</p>
+                <p class="mt-1 text-green-800">Your trip was saved to My Bookings.</p>
+                <a href="{% url 'ticket_list' %}" class="mt-2 inline-block text-sm font-medium text-indigo-700 hover:text-indigo-900">View My Bookings →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Authentication Required Modal -->
+<div id="auth-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg shadow-2xl max-w-md w-full animate-in fade-in zoom-in duration-300">
+        <div class="px-6 py-8">
+            <div class="text-center">
+                <svg class="mx-auto h-12 w-12 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+                <h3 class="mt-4 text-lg font-bold text-gray-900">Sign in to Book</h3>
+                <p class="mt-2 text-sm text-gray-600">You need to be signed in to book trips. Create an account or sign in to your existing account.</p>
+            </div>
+            <div class="mt-6 flex flex-col gap-3">
+                <a href="{% url 'login' %}" class="w-full inline-flex justify-center items-center px-4 py-3 border border-transparent text-base font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition">
+                    Sign In
+                </a>
+                <a href="{% url 'register' %}" class="w-full inline-flex justify-center items-center px-4 py-3 border border-indigo-300 text-base font-medium rounded-md text-indigo-600 bg-white hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition">
+                    Create Account
+                </a>
+            </div>
+            <button type="button" id="close-auth-modal" class="mt-4 w-full text-sm font-medium text-gray-600 hover:text-gray-900 transition">
+                Cancel
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'js/local_bookings.js' %}?v=4"></script>
+<script src="{% static 'js/trip_detail_booking.js' %}?v=4"></script>
+{% endblock %}

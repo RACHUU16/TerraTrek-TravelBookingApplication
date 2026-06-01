@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}Available Trips - Travel Booking System{% endblock %}
+
+{% block content %}
+<div class="bg-gray-50 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h1 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Explore Our Travel Packages</h1>
+            <p class="mt-4 text-lg text-gray-500">Discover amazing destinations and create unforgettable memories</p>
+        </div>
+
+        <div class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <!-- Bali Paradise -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Bali Paradise" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-900">Bali Paradise</h3>
+                    <p class="mt-2 text-gray-600">Experience the magic of Bali with this 7-day package including temple visits, beach activities, and cultural experiences.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-2xl font-bold text-indigo-600">$1,299</span>
+                        <a href="{% url 'trip_detail' 1 %}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paris Explorer -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Paris Explorer" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-900">Paris Explorer</h3>
+                    <p class="mt-2 text-gray-600">Discover the City of Light with this 5-day package featuring Eiffel Tower, Louvre Museum, and Seine River cruise.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-2xl font-bold text-indigo-600">$1,499</span>
+                        <a href="{% url 'trip_detail' 2 %}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tokyo Adventure -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Tokyo Adventure" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-900">Tokyo Adventure</h3>
+                    <p class="mt-2 text-gray-600">Immerse yourself in Japanese culture with this 6-day package including sushi making, temple visits, and bullet train experience.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-2xl font-bold text-indigo-600">$1,799</span>
+                        <a href="{% url 'trip_detail' 3 %}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New York City Break -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="New York City Break" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-900">New York City Break</h3>
+                    <p class="mt-2 text-gray-600">Experience the Big Apple with this 4-day package featuring Broadway shows, Central Park, and Empire State Building.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-2xl font-bold text-indigo-600">$999</span>
+                        <a href="{% url 'trip_detail' 4 %}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sydney Explorer -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Sydney Explorer" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-900">Sydney Explorer</h3>
+                    <p class="mt-2 text-gray-600">Discover the best of Sydney with this 5-day package including Opera House, Bondi Beach, and Blue Mountains.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-2xl font-bold text-indigo-600">$1,399</span>
+                        <a href="{% url 'trip_detail' 5 %}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dubai Luxury -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Dubai Luxury" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-900">Dubai Luxury</h3>
+                    <p class="mt-2 text-gray-600">Experience luxury in Dubai with this 6-day package featuring desert safari, Burj Khalifa, and shopping extravaganza.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-2xl font-bold text-indigo-600">$1,899</span>
+                        <a href="{% url 'trip_detail' 6 %}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile - Travel Booking System{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 py-12">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white shadow rounded-lg overflow-hidden">
+            <div class="px-4 py-5 sm:p-6">
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900">My Profile</h1>
+                    <p class="mt-1 text-sm text-gray-500">Update your personal information</p>
+                </div>
+
+                <!-- Profile Photo Display -->
+                <div class="text-center mb-8">
+                    {% if user.customer.profile_photo %}
+                        <img src="{{ user.customer.profile_photo.url }}" alt="Profile Photo" 
+                             class="mx-auto h-32 w-32 rounded-full object-cover border-4 border-indigo-100">
+                    {% else %}
+                        <div class="mx-auto h-32 w-32 rounded-full bg-indigo-100 flex items-center justify-center">
+                            <span class="text-4xl text-indigo-600">{{ user.username.0|upper }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <form method="post" enctype="multipart/form-data" class="space-y-6">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div>
+                            <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-700">
+                                {{ field.label }}
+                            </label>
+                            <div class="mt-1">
+                                {{ field }}
+                            </div>
+                            {% if field.help_text %}
+                                <p class="mt-2 text-sm text-gray-500">{{ field.help_text }}</p>
+                            {% endif %}
+                            {% if field.errors %}
+                                <div class="mt-2 text-sm text-red-600">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <div class="flex justify-end">
+                        <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            Update Profile
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

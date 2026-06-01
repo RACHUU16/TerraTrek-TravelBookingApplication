@@ -405,13 +405,6 @@ Contributions are welcome! Here's how you can help:
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-## 📞 Support & Contact
-
-For issues, questions, or suggestions:
-- **GitHub Issues**: Open an issue on the [GitHub repository](https://github.com/RACHUU16/TerraTrek-TravelBookingApplication/issues)
-- **Email**: Your contact email here
-- **LinkedIn**: Your LinkedIn profile
-
 ## 🙏 Acknowledgments
 
 - Django community for the excellent framework
@@ -419,14 +412,6 @@ For issues, questions, or suggestions:
 - All contributors and testers
 - Inspiration from modern travel booking platforms
 
----
 
 **Last Updated**: June 2026
-
-**Version**: 1.0.0
-
-**Status**: Active Development ✅
-
-Made with ❤️ by the TerraTrek Team
-
-Visit http://127.0.0.1:8000 to see the application. 
+ 
